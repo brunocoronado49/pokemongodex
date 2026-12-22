@@ -67,15 +67,14 @@ export class PokemonService {
     }
   }
 
-  async remove(term: string) {
-    try {
-      const pokemon: Pokemon = await this.findOne(term);
-      await this.pokemonModel.deleteOne(pokemon);
+  async remove(id: string) {
+    const { deletedCount } = await this.pokemonModel.deleteOne({
+      _id: id,
+    });
+    if (deletedCount === 0)
+      throw new BadRequestException(`Pokemon with id "${id} not found"`);
 
-      return pokemon;
-    } catch (error: any) {
-      throw new InternalServerErrorException(this.errorValues(error.message));
-    }
+    return `Pokemon with id "${id} deleted successfully"`;
   }
 
   private validateValues(error: any) {
