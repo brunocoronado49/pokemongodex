@@ -78,7 +78,7 @@ export class PokemonService {
     }
   }
 
-  validateValues(error: any) {
+  private validateValues(error: any) {
     if (error.code === 11000) {
       throw new BadRequestException(
         `Pokemon exists in DB: ${JSON.stringify(error.keyValue)}`,
@@ -88,7 +88,7 @@ export class PokemonService {
     throw new InternalServerErrorException(this.errorValues(error.message));
   }
 
-  errorValues(error: string): string {
+  private errorValues(error: string): string {
     return `Error: ${error}`;
   }
 }
