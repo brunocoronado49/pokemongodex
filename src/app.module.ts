@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { PokemonModule } from './pokemon/pokemon.module';
@@ -8,9 +9,15 @@ import { PokemonModule } from './pokemon/pokemon.module';
   providers: [],
   exports: [],
   imports: [
+    // For static files
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
     }),
+
+    // Database reference
+    MongooseModule.forRoot('mongodb://localhost:27017/pokemongo'),
+
+    // App modules
     PokemonModule,
   ],
 })
