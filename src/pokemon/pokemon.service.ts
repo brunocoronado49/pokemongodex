@@ -34,8 +34,8 @@ export class PokemonService {
       pokemons = await this.pokemonModel.find();
 
       return pokemons;
-    } catch (error) {
-      throw new InternalServerErrorException(`Server error: ${error}`);
+    } catch (error: any) {
+      throw new InternalServerErrorException(this.errorValues(error.message));
     }
   }
 
@@ -73,8 +73,8 @@ export class PokemonService {
       await this.pokemonModel.deleteOne(pokemon);
 
       return pokemon;
-    } catch (_) {
-      throw new InternalServerErrorException();
+    } catch (error: any) {
+      throw new InternalServerErrorException(this.errorValues(error.message));
     }
   }
 
@@ -85,6 +85,10 @@ export class PokemonService {
       );
     }
 
-    throw new InternalServerErrorException();
+    throw new InternalServerErrorException(this.errorValues(error.message));
+  }
+
+  errorValues(error: string): string {
+    return `Error: ${error}`;
   }
 }
