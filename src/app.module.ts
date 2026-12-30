@@ -4,6 +4,7 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { CommonModule } from './common/common.module';
 import { PokemonModule } from './pokemon/pokemon.module';
+import { SeedModule } from './seed/seed.module';
 
 @Module({
   controllers: [],
@@ -21,6 +22,7 @@ import { PokemonModule } from './pokemon/pokemon.module';
     // App modules
     PokemonModule,
     CommonModule,
+    SeedModule,
   ],
 })
 export class AppModule {}
